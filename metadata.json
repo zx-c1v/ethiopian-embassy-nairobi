@@ -1,0 +1,6 @@
+{
+  "name": "Embassy of Ethiopia in Nairobi — Concept Redesign",
+  "description": "Independent portfolio redesign prototype of the Embassy of the Federal Democratic Republic of Ethiopia in Nairobi, Kenya (nairobi.mfa.gov.et).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
