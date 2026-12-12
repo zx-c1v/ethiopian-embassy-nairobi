@@ -1,5 +1,5 @@
 import React from 'react';
-import { ExternalLink, Mail, MapPin, Phone } from 'lucide-react';
+import { ExternalLink } from 'lucide-react';
 import { Breadcrumb } from '../components/Breadcrumb';
 import { EditorialImage } from '../components/EditorialImage';
 import { EMBASSY_IMAGES, EMBASSY_PROFILE } from '../data/embassyData';
@@ -28,13 +28,12 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
         </header>
 
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start">
-          {/* Left 7 columns: Unboxed Institutional Directory Ledger */}
+          {/* Left 7 columns: Consistent typographic directory ledger */}
           <div className="lg:col-span-7 border-t-2 border-b-2 border-[#1A1917]">
             <dl className="divide-y divide-[#DCD6CA]">
               <div className="py-6 grid grid-cols-1 gap-2 sm:grid-cols-12">
-                <dt className="sm:col-span-4 text-xs font-semibold uppercase tracking-wider text-[#57534E] flex items-center gap-2">
-                  <MapPin className="h-3.5 w-3.5 text-[#114B2F]" aria-hidden="true" />
-                  <span>Chancery Address</span>
+                <dt className="sm:col-span-4 text-xs font-semibold uppercase tracking-wider text-[#57534E]">
+                  Chancery Address
                 </dt>
                 <dd className="sm:col-span-8 space-y-1 text-sm text-[#1A1917]">
                   <p className="font-medium">{EMBASSY_PROFILE.physicalAddress}</p>
@@ -70,9 +69,8 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
               </div>
 
               <div className="py-6 grid grid-cols-1 gap-2 sm:grid-cols-12">
-                <dt className="sm:col-span-4 text-xs font-semibold uppercase tracking-wider text-[#57534E] flex items-center gap-2">
-                  <Phone className="h-3.5 w-3.5 text-[#114B2F]" aria-hidden="true" />
-                  <span>Telephone & Fax</span>
+                <dt className="sm:col-span-4 text-xs font-semibold uppercase tracking-wider text-[#57534E]">
+                  Telephone & Fax
                 </dt>
                 <dd className="sm:col-span-8 space-y-2 text-sm">
                   <div>
@@ -94,9 +92,8 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
               </div>
 
               <div className="py-6 grid grid-cols-1 gap-2 sm:grid-cols-12">
-                <dt className="sm:col-span-4 text-xs font-semibold uppercase tracking-wider text-[#57534E] flex items-center gap-2">
-                  <Mail className="h-3.5 w-3.5 text-[#114B2F]" aria-hidden="true" />
-                  <span>Email & Channels</span>
+                <dt className="sm:col-span-4 text-xs font-semibold uppercase tracking-wider text-[#57534E]">
+                  Email & Channels
                 </dt>
                 <dd className="sm:col-span-8 space-y-2 text-sm">
                   <div>
@@ -144,7 +141,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
               aspectClass="aspect-[4/3]"
             />
 
-            <div className="border border-[#DCD6CA] bg-[#EFECE4] p-6 space-y-2">
+            <div className="border-t border-b border-[#DCD6CA] py-5 space-y-2">
               <h2 className="font-serif text-lg font-semibold text-[#1A1917]">
                 Official Transactions Notice
               </h2>

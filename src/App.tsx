@@ -21,8 +21,40 @@ const ROUTE_TITLES: Record<PageRoute, string> = {
   audit: 'Content Audit & Migration Map — Embassy of Ethiopia in Nairobi',
 };
 
+const ROUTE_PATHS: Record<PageRoute, string> = {
+  home: '/',
+  mission: '/mission',
+  consular: '/consular',
+  economy: '/economy',
+  dispatches: '/dispatches',
+  contact: '/contact',
+  audit: '/audit',
+};
+
+function parseRouteFromPath(pathname: string): PageRoute {
+  const clean = pathname.replace(/\/+$/, '') || '/';
+  switch (clean) {
+    case '/mission':
+      return 'mission';
+    case '/consular':
+      return 'consular';
+    case '/economy':
+      return 'economy';
+    case '/dispatches':
+      return 'dispatches';
+    case '/contact':
+      return 'contact';
+    case '/audit':
+      return 'audit';
+    default:
+      return 'home';
+  }
+}
+
 export default function App() {
-  const [currentRoute, setCurrentRoute] = useState<PageRoute>('home');
+  const [currentRoute, setCurrentRoute] = useState<PageRoute>(() =>
+    typeof window !== 'undefined' ? parseRouteFromPath(window.location.pathname) : 'home'
+  );
   const [searchOpen, setSearchOpen] = useState(false);
   const [selectedDispatchId, setSelectedDispatchId] = useState<string | null>(null);
   const [pendingAnchor, setPendingAnchor] = useState<string | null>(null);
@@ -30,6 +62,15 @@ export default function App() {
   useEffect(() => {
     document.title = ROUTE_TITLES[currentRoute];
   }, [currentRoute]);
+
+  useEffect(() => {
+    const handlePopState = () => {
+      setCurrentRoute(parseRouteFromPath(window.location.pathname));
+      setPendingAnchor(window.location.hash ? window.location.hash.slice(1) : null);
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
 
   useEffect(() => {
     if (pendingAnchor) {
@@ -60,14 +101,17 @@ export default function App() {
   }, []);
 
   const handleNavigate = (route: PageRoute, anchorId?: string) => {
+    const targetPath = ROUTE_PATHS[route] + (anchorId ? `#${anchorId}` : '');
+    if (window.location.pathname + window.location.hash !== targetPath) {
+      window.history.pushState({}, '', targetPath);
+    }
     setCurrentRoute(route);
     setPendingAnchor(anchorId ?? null);
   };
 
   const handleSelectDispatch = (dispatchId: string) => {
     setSelectedDispatchId(dispatchId);
-    setCurrentRoute('dispatches');
-    setPendingAnchor(dispatchId);
+    handleNavigate('dispatches', dispatchId);
   };
 
   return (

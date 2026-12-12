@@ -59,7 +59,7 @@ export const EconomyPage: React.FC<EconomyPageProps> = ({ onNavigate }) => {
           </div>
         </header>
 
-        {/* Bottom 5/7 Broadsheet Split: Cultural Heritage + Unboxed Sector Index */}
+        {/* Bottom 5/7 Broadsheet Split: Cultural Heritage + 2-Column Editorial Grid */}
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start">
           <div className="lg:col-span-5 space-y-6">
             <EditorialImage
@@ -86,20 +86,15 @@ export const EconomyPage: React.FC<EconomyPageProps> = ({ onNavigate }) => {
             </div>
           </div>
 
-          <div className="lg:col-span-7 divide-y divide-[#DCD6CA] border-t border-b border-[#DCD6CA]">
-            {ECONOMY_SECTORS.map((sector, idx) => (
-              <article key={sector.title} className="py-6 grid grid-cols-1 gap-2 sm:grid-cols-12">
-                <div className="sm:col-span-1 font-mono text-xs font-medium tabular-nums text-[#B5892E] pt-1">
-                  0{idx + 1}
-                </div>
-                <div className="sm:col-span-11 space-y-2">
-                  <h2 className="font-serif text-2xl font-semibold text-[#1A1917]">
-                    {sector.title}
-                  </h2>
-                  <p className="max-w-prose text-sm leading-relaxed text-[#57534E]">
-                    {sector.detail}
-                  </p>
-                </div>
+          <div className="lg:col-span-7 grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2">
+            {ECONOMY_SECTORS.map((sector) => (
+              <article key={sector.title} className="border-t-2 border-[#1A1917] pt-5 space-y-2.5">
+                <h2 className="font-serif text-xl sm:text-2xl font-semibold leading-snug text-[#1A1917]">
+                  {sector.title}
+                </h2>
+                <p className="text-sm leading-relaxed text-[#57534E]">
+                  {sector.detail}
+                </p>
               </article>
             ))}
           </div>

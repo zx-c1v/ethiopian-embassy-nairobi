@@ -33,9 +33,8 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({
 
   return (
     <header className="sticky top-0 z-40 border-b border-[#DCD6CA] bg-[#F8F6F1]">
-      {/* Subtle 2px institutional rule */}
       <div className="h-[2px] w-full bg-[#114B2F]" aria-hidden="true" />
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6 sm:py-4 md:gap-8">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6 sm:py-4 lg:gap-8">
         {/* Zone 1: Single-line institutional wordmark + accurate national flag */}
         <button
           type="button"
@@ -48,8 +47,8 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({
           </span>
         </button>
 
-        {/* Zone 2: Clean single-line navigation links */}
-        <nav aria-label="Primary" className="hidden md:flex items-center gap-7">
+        {/* Zone 2: Clean single-line navigation links (1024px+ to prevent 768px tablet overflow) */}
+        <nav aria-label="Primary" className="hidden lg:flex items-center gap-5 xl:gap-7">
           {navItems.map((item) => {
             const isActive = currentRoute === item.route;
             return (
@@ -70,7 +69,7 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({
           })}
         </nav>
 
-        {/* Zone 3: Understated institutional search action + mobile drawer trigger */}
+        {/* Zone 3: Search trigger + responsive drawer trigger (<1024px) */}
         <div className="flex items-center gap-2 shrink-0">
           <button
             type="button"
@@ -87,18 +86,18 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-expanded={mobileMenuOpen}
             aria-label={mobileMenuOpen ? strings.header.closeMenuAria : strings.header.openMenuAria}
-            className="inline-flex h-10 w-10 items-center justify-center border border-[#DCD6CA] bg-white text-[#1A1917] md:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center border border-[#DCD6CA] bg-white text-[#1A1917] lg:hidden"
           >
             {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
       </div>
 
-      {/* Responsive mobile drawer */}
+      {/* Responsive tablet & mobile navigation drawer */}
       {mobileMenuOpen ? (
         <nav
           aria-label="Mobile Navigation"
-          className="border-t border-[#DCD6CA] bg-[#F8F6F1] px-4 py-3 md:hidden"
+          className="border-t border-[#DCD6CA] bg-[#F8F6F1] px-4 sm:px-6 py-3 lg:hidden"
         >
           <div className="flex flex-col divide-y divide-[#DCD6CA]">
             <button

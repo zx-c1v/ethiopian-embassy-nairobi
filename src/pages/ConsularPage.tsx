@@ -19,6 +19,15 @@ const FILTER_TABS: { id: 'all' | ConsularServiceItem['category']; label: string 
   { id: 'diaspora', label: 'Diaspora Support' },
 ];
 
+const CATEGORY_TITLES: Record<ConsularServiceItem['category'], string> = {
+  passport: 'Passports',
+  visa: 'Entry Visas',
+  legalization: 'Legalization',
+  'origin-id': 'Origin ID',
+  'vital-records': 'Civil Status',
+  diaspora: 'Diaspora Support',
+};
+
 export const ConsularPage: React.FC<ConsularPageProps> = ({ onNavigate }) => {
   const [activeFilter, setActiveFilter] = useState<'all' | ConsularServiceItem['category']>('all');
   const filteredServices = filterConsularServices(CONSULAR_SERVICES, activeFilter);
@@ -42,7 +51,6 @@ export const ConsularPage: React.FC<ConsularPageProps> = ({ onNavigate }) => {
             </span>.
           </p>
 
-          {/* Interactive Category Filter */}
           <div
             role="tablist"
             aria-label="Filter consular services"
@@ -70,19 +78,18 @@ export const ConsularPage: React.FC<ConsularPageProps> = ({ onNavigate }) => {
           </div>
         </header>
 
-        {/* Unboxed Specification Manual Sections */}
+        {/* Unboxed Editorial Consular Manual */}
         <div className="divide-y-2 divide-[#1A1917] border-b-2 border-[#1A1917]">
-          {filteredServices.map((service, index) => (
+          {filteredServices.map((service) => (
             <section
               id={service.id}
               key={service.id}
               className="scroll-mt-24 py-10 grid grid-cols-1 gap-8 lg:grid-cols-12"
             >
-              {/* Left 5 columns: Specification Summary & Official Link */}
               <div className="lg:col-span-5 space-y-5">
-                <div className="flex items-center gap-3 text-xs">
-                  <span className="font-mono font-medium tabular-nums text-[#B5892E]">
-                    SECTION 0{index + 1}
+                <div className="flex flex-wrap items-center gap-2 text-xs">
+                  <span className="font-semibold uppercase tracking-wider text-[#57534E]">
+                    {CATEGORY_TITLES[service.category]}
                   </span>
                   <span aria-hidden="true" className="text-[#8A8378]">·</span>
                   {service.status === 'verified' ? (
@@ -127,20 +134,19 @@ export const ConsularPage: React.FC<ConsularPageProps> = ({ onNavigate }) => {
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 bg-[#114B2F] px-4 py-2.5 text-xs font-medium text-white hover:bg-[#0B3621] transition-colors whitespace-nowrap"
                     >
-                      <span>Go to {service.officialPortal.host}</span>
+                      <span>Open {service.officialPortal.host}</span>
                       <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                     </a>
                   </div>
                 ) : null}
               </div>
 
-              {/* Right 7 columns: Requirements & Procedural Steps */}
-              <div className="lg:col-span-7 bg-white border border-[#DCD6CA] p-7 sm:p-8 space-y-7">
+              <div className="lg:col-span-7 lg:border-l lg:border-[#DCD6CA] lg:pl-10 space-y-7">
                 <div className="space-y-3">
                   <h3 className="text-xs font-semibold uppercase tracking-widest text-[#57534E]">
                     Required Documentation
                   </h3>
-                  <ul className="space-y-2.5 text-sm text-[#1A1917]">
+                  <ul className="max-w-prose space-y-2.5 text-sm text-[#1A1917]">
                     {service.requirements.map((req) => (
                       <li key={req} className="flex items-start gap-2.5">
                         <span className="mt-2 h-1 w-1 shrink-0 bg-[#114B2F]" aria-hidden="true" />
@@ -154,11 +160,11 @@ export const ConsularPage: React.FC<ConsularPageProps> = ({ onNavigate }) => {
                   <h3 className="text-xs font-semibold uppercase tracking-widest text-[#57534E]">
                     Application Procedure
                   </h3>
-                  <ol className="space-y-2.5 text-sm">
+                  <ol className="max-w-prose space-y-2.5 text-sm">
                     {service.workflowSteps.map((step, idx) => (
                       <li key={step} className="flex items-start gap-3">
                         <span className="font-mono text-xs font-medium tabular-nums text-[#B5892E] pt-0.5">
-                          0{idx + 1}
+                          {idx + 1}.
                         </span>
                         <span className="leading-relaxed text-[#57534E]">{step}</span>
                       </li>

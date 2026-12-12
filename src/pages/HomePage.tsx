@@ -11,12 +11,21 @@ import {
   LEADERSHIP_RECORDS,
   OFFICIAL_RESOURCES,
 } from '../data/embassyData';
-import { PageRoute } from '../types/embassy';
+import { ConsularServiceItem, PageRoute } from '../types/embassy';
 
 interface HomePageProps {
   onNavigate: (route: PageRoute, anchorId?: string) => void;
   onSelectDispatch: (dispatchId: string) => void;
 }
+
+const CONSULAR_LABELS: Record<ConsularServiceItem['category'], string> = {
+  passport: 'Passports',
+  visa: 'Entry Visas',
+  legalization: 'Legalization',
+  'origin-id': 'Origin ID',
+  'vital-records': 'Civil Records',
+  diaspora: 'Diaspora',
+};
 
 export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectDispatch }) => {
   const leadDispatch = DISPATCHES[0];
@@ -27,67 +36,48 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectDispatch
     <div>
       {/* 1. Asymmetric Diplomatic Hero */}
       <section className="border-b border-[#DCD6CA] bg-[#F8F6F1]">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 py-10 lg:py-14">
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-stretch lg:gap-12">
-            <div className="lg:col-span-5 flex flex-col justify-between gap-7">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 py-10 lg:py-16">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
+            <div className="lg:col-span-5 space-y-6">
               <div className="space-y-4">
                 <p className="text-xs font-medium tracking-wider uppercase text-[#114B2F]">
-                  Nairobi Chancery · Kenya & UNON
+                  Nairobi Chancery · Republic of Kenya & UNON
                 </p>
-                <h1 className="font-serif text-3xl font-semibold leading-[1.15] tracking-tight text-[#1A1917] sm:text-4xl lg:text-[2.65rem]">
+                <h1 className="font-serif text-3xl font-semibold leading-[1.15] tracking-tight text-[#1A1917] sm:text-4xl lg:text-[2.6rem]">
                   Embassy of the Federal Democratic Republic of Ethiopia
                 </h1>
                 <p className="text-sm sm:text-base leading-relaxed text-[#57534E]">
-                  Official diplomatic mission to the Republic of Kenya and Permanent Mission to the United Nations Office at Nairobi (UNON), serving Ethiopian citizens, travelers, and bilateral partners from State House Avenue.
+                  Diplomatic mission to the Republic of Kenya and Permanent Mission to the United Nations Office at Nairobi (UNON), serving Ethiopian citizens, international visitors, and regional partners from State House Avenue.
                 </p>
               </div>
 
-              <div className="space-y-4 pt-1">
-                <div className="flex flex-wrap items-center gap-4">
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('consular')}
-                    className="inline-flex items-center gap-2.5 bg-[#114B2F] px-5 py-3 text-sm font-medium text-white hover:bg-[#0B3621] transition-colors whitespace-nowrap shrink-0"
-                  >
-                    <span>Consular Services</span>
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </button>
+              <div className="flex flex-wrap items-center gap-5 pt-1">
+                <button
+                  type="button"
+                  onClick={() => onNavigate('consular')}
+                  className="inline-flex items-center gap-2.5 bg-[#114B2F] px-5 py-3 text-sm font-medium text-white hover:bg-[#0B3621] transition-colors whitespace-nowrap shrink-0"
+                >
+                  <span>Consular Services</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </button>
 
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('contact')}
-                    className="inline-flex items-center gap-2 border-b border-[#1A1917] pb-0.5 text-sm font-medium text-[#1A1917] hover:text-[#114B2F] hover:border-[#114B2F] transition-colors whitespace-nowrap shrink-0"
-                  >
-                    <span>Chancery Hours & Contact</span>
-                  </button>
-                </div>
-
-                <p className="text-xs text-[#57534E]">
-                  Official reference domain:{' '}
-                  <a
-                    href={EMBASSY_PROFILE.officialDomain}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-mono text-[#114B2F] underline-offset-4 hover:underline"
-                  >
-                    nairobi.mfa.gov.et
-                  </a>
-                </p>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('contact')}
+                  className="inline-flex items-center gap-2 border-b border-[#1A1917] pb-0.5 text-sm font-medium text-[#1A1917] hover:text-[#114B2F] hover:border-[#114B2F] transition-colors whitespace-nowrap shrink-0"
+                >
+                  <span>Chancery Hours & Contact</span>
+                </button>
               </div>
             </div>
 
-            <div className="lg:col-span-7 flex flex-col">
-              <div className="flex-1 overflow-hidden border border-[#DCD6CA] bg-[#EFECE4]">
-                <img
-                  src={EMBASSY_IMAGES.addisSkyline}
-                  alt="Addis Ababa civic skyline framed by the Entoto hills at golden hour"
-                  referrerPolicy="no-referrer"
-                  className="h-full min-h-[250px] lg:max-h-[410px] w-full object-cover"
-                />
-              </div>
-              <p className="mt-2.5 text-xs font-serif italic text-[#57534E]">
-                Fig. 1 — Civic skyline of Addis Ababa and the Entoto highlands, Ethiopia.
-              </p>
+            <div className="lg:col-span-7">
+              <EditorialImage
+                src={EMBASSY_IMAGES.addisSkyline}
+                alt="Addis Ababa civic skyline framed by the Entoto hills at golden hour"
+                caption="Fig. 1 — Civic skyline of Addis Ababa and the Entoto highlands, Ethiopia."
+                aspectClass="aspect-[16/9]"
+              />
             </div>
           </div>
         </div>
@@ -146,7 +136,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectDispatch
 
               <div className="border-t border-[#DCD6CA] pt-5 space-y-3">
                 <p className="text-xs font-semibold uppercase tracking-wider text-[#57534E]">
-                  Direct Official Gateways
+                  Official Federal Gateways
                 </p>
                 <ul className="space-y-2.5 text-sm">
                   <li>
@@ -198,15 +188,15 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectDispatch
             </div>
 
             <div className="lg:col-span-8 divide-y divide-[#DCD6CA] border-t border-b border-[#DCD6CA]">
-              {CONSULAR_SERVICES.map((service, index) => (
+              {CONSULAR_SERVICES.map((service) => (
                 <div
                   key={service.id}
                   className="py-5 grid grid-cols-1 gap-3 sm:grid-cols-12 sm:items-baseline"
                 >
-                  <div className="sm:col-span-1 font-mono text-xs font-medium tabular-nums text-[#B5892E]">
-                    0{index + 1}
+                  <div className="sm:col-span-2 text-xs font-semibold uppercase tracking-wider text-[#57534E]">
+                    {CONSULAR_LABELS[service.category]}
                   </div>
-                  <div className="sm:col-span-8 space-y-1.5">
+                  <div className="sm:col-span-7 space-y-1.5">
                     <h3 className="font-serif text-xl font-medium text-[#1A1917]">
                       <button
                         type="button"
@@ -263,7 +253,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectDispatch
           </div>
 
           <div className="mt-10 grid grid-cols-1 gap-12 lg:grid-cols-12">
-            {/* Lead Broadsheet Article */}
             <article className="lg:col-span-7 space-y-5">
               <div className="flex items-center gap-2 text-xs text-[#57534E]">
                 <span className="font-medium text-[#114B2F]">{leadDispatch.category}</span>
@@ -296,7 +285,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectDispatch
               </div>
             </article>
 
-            {/* Right Rail: Recent Bulletins & Publications */}
             <div className="lg:col-span-5 space-y-8 border-t border-[#DCD6CA] pt-8 lg:border-t-0 lg:border-l lg:pl-10 lg:pt-0">
               <div className="space-y-4">
                 <h3 className="text-xs font-semibold uppercase tracking-widest text-[#57534E]">
@@ -398,18 +386,13 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectDispatch
                 </p>
               </div>
 
-              <div className="divide-y divide-[#DCD6CA] border-t border-b border-[#DCD6CA]">
+              <div className="grid grid-cols-1 gap-x-8 gap-y-6 border-t border-b border-[#DCD6CA] py-6 sm:grid-cols-2">
                 {BILATERAL_PILLARS.map((pillar) => (
-                  <div key={pillar.id} className="py-4 grid grid-cols-1 gap-1.5 sm:grid-cols-12">
-                    <div className="sm:col-span-1 font-mono text-xs font-medium tabular-nums text-[#B5892E] pt-0.5">
-                      {pillar.index}
-                    </div>
-                    <div className="sm:col-span-11 space-y-1">
-                      <h3 className="font-serif text-lg font-medium text-[#1A1917]">
-                        {pillar.title}
-                      </h3>
-                      <p className="text-sm leading-relaxed text-[#57534E]">{pillar.summary}</p>
-                    </div>
+                  <div key={pillar.id} className="space-y-1.5">
+                    <h3 className="font-serif text-lg font-medium text-[#1A1917]">
+                      {pillar.title}
+                    </h3>
+                    <p className="text-sm leading-relaxed text-[#57534E]">{pillar.summary}</p>
                   </div>
                 ))}
               </div>
